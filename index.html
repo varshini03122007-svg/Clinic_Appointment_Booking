@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MediCare</h2>
+    <p>Clinic Management</p>
+
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('doctors')">Doctor List</button>
+    <button onclick="showSection('booking')">Book Appointment</button>
+    <button onclick="showSection('appointments')">Appointment List</button>
+</div>
+
+<div class="main">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section">
+        <h1>Dashboard</h1>
+        <p>Welcome to MediCare Clinic Management System</p>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Appointments</h3>
+                <h2 id="totalAppointments">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Confirmed</h3>
+                <h2 id="confirmedAppointments">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h2 id="pendingAppointments">0</h2>
+            </div>
+
+        </div>
+
+        <button onclick="showSection('booking')">
+            Book Appointment
+        </button>
+
+        <button onclick="window.open('documentation.pdf','_blank')">
+            Documentation
+        </button>
+    </section>
+
+
+    <!-- Doctor List -->
+    <section id="doctors" class="section hidden">
+
+        <h1>Doctor List</h1>
+
+        <div class="doctor-card">
+            <h3>Dr. Arun Kumar</h3>
+            <p>Cardiology</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>Dr. Priya</h3>
+            <p>Gynecology</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>Dr. Rahul</h3>
+            <p>Pediatrics</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>Dr. Meena</h3>
+            <p>Dermatology</p>
+        </div>
+
+        <div class="doctor-card">
+            <h3>Dr. Karthik</h3>
+            <p>General Medicine</p>
+        </div>
+
+    </section>
+
+
+    <!-- Book Appointment -->
+    <section id="booking" class="section hidden">
+
+        <h1>Book Appointment</h1>
+
+        <form id="appointmentForm">
+
+            <label>Patient Name</label>
+            <input type="text" id="patientName" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                   pattern="[0-9]{10}"
+                   maxlength="10" required>
+
+            <label>Select Doctor</label>
+            <select id="doctorName" required>
+                <option value="">Select Doctor</option>
+                <option value="Dr. Arun Kumar">Dr. Arun Kumar</option>
+                <option value="Dr. Priya">Dr. Priya</option>
+                <option value="Dr. Rahul">Dr. Rahul</option>
+                <option value="Dr. Meena">Dr. Meena</option>
+                <option value="Dr. Karthik">Dr. Karthik</option>
+            </select>
+
+            <label>Consulting Fee</label>
+            <input type="text" id="consultingFee" readonly>
+
+            <label>Doctor Availability</label>
+            <input type="text" id="doctorAvailability" readonly>
+
+            <label>Appointment Type</label>
+            <select id="appointmentType" required>
+                <option value="">Select Appointment Type</option>
+                <option value="New Consultation">New Consultation</option>
+                <option value="Monthly Check-up">Monthly Check-up</option>
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date" id="date" required>
+
+            <label>Appointment Time</label>
+            <input type="time" id="time" required>
+
+            <button type="submit" id="submitButton">
+                Book Appointment
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Appointment List -->
+    <section id="appointments" class="section hidden">
+
+        <h1>Appointment List</h1>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Token No.</th>
+                        <th>Patient Name</th>
+                        <th>Phone</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Fee</th>
+                        <th>Appointment Type</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
